@@ -1,0 +1,393 @@
+[
+ {
+  "slug": "slr",
+  "title": "Sea Level Rise and Infrastructure Access, Coastal NC",
+  "category": "Project",
+  "date": "2026-12",
+  "featured": true,
+  "thumbnail": "images/map-slr.jpg",
+  "fit": "contain",
+  "summary": "Modeled 1, 2, and 3 ft of sea level rise across Dare and Currituck counties and used network analysis to find which schools, police stations, and medical facilities would be cut off.",
+  "stat": "Avg. exits reachable: 10.86 → 1.07 (1 ft → 2 ft)",
+  "context": "GEOG 491, with Joe Zakszewski",
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "role": "I did the analysis in ArcGIS Pro and made the summary map. Joe Zakszewski made the study area map and chart and led the literature review, and we wrote the report together.",
+  "data": "NC DEM (NC Spatial Data Download), NOAA MHHW, USGS NHD, NCDOT roads and structures, NC OneMap",
+  "model": "",
+  "link": null,
+  "sections": [
+   {
+    "h": "The question",
+    "t": "Which pieces of critical infrastructure (schools, law enforcement, and medical facilities) stay accessible under 1, 2, and 3 feet of sea level rise on the Outer Banks? The goal was to locate high-risk areas that could benefit from added support or infrastructure."
+   },
+   {
+    "h": "Method",
+    "t": "I subtracted NOAA mean higher high water from a 3 ft DEM of Currituck and Dare counties, kept only cells connected to open water (Region Group and Zonal Statistics), and made inundation polygons for each scenario. I intersected them with facilities and roads, assumed bridges stay passable, and ran Origin-Destination cost matrices with flooded roads as barriers, using roads leaving the counties as \"exits.\""
+   },
+   {
+    "h": "Findings",
+    "t": "The average number of exits a facility could reach fell from 10.86 to 1.07 between 1 and 2 ft, stranding most facilities on the barrier islands, mostly in Dare County. Inundated roads grew from 2.15 miles (0.15%) to 70.06 miles (4.98%) to 259.6 miles (18.45%). In Dare, all law enforcement, medical, and school facilities were stranded at 2 ft and 3 ft."
+   },
+   {
+    "h": "Limits",
+    "t": "A bathtub model ignores waves, surge, and rainfall. The DEM has about 0.5 ft of vertical error, similar to the 1 ft steps. Bridges were assumed open, and \"exits\" are county boundaries that may not remain safe outside the study area. My comparison to NOAA's Sea Level Rise Viewer was close."
+   }
+  ],
+  "figures": [
+   {
+    "image": "images/map-slr.jpg",
+    "title": "Infrastructure and inundation zones, inundated roads and bridges, and network analysis, with summary table",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "tree",
+  "title": "Tree Height Estimation with Drone Photogrammetry",
+  "category": "Project",
+  "date": "2026-12",
+  "featured": true,
+  "thumbnail": "images/tree-preview.jpg",
+  "fit": "cover",
+  "summary": "A team project testing whether drone imagery and a Pix4D point cloud can reliably measure tree heights against field measurements.",
+  "stat": "Mean absolute error 0.92 ft | RMSE 1.23 ft",
+  "context": "Team of four",
+  "tools": [
+   "DJI Mavic 3E",
+   "Pix4Dmapper",
+   "Emlid Reach",
+   "Excel"
+  ],
+  "role": "Group final report with Maria Anayiotou, Olivia Dail, and Addie Melton.",
+  "data": "",
+  "model": "models/treeheight.glb",
+  "link": null,
+  "sections": [
+   {
+    "h": "The question",
+    "t": "Measuring trees one by one is slow. Can a 3D point cloud built from drone photos estimate tree heights as well as a hypsometer? We studied a tree line at Horace Williams Airport in Chapel Hill."
+   },
+   {
+    "h": "Method",
+    "t": "We flew a nadir grid and a double-grid oblique mission at about 200 ft with 80% overlap (ground sampling distance 1.6 to 2.3 cm), and surveyed six ground control points with an Emlid Reach. Pix4Dmapper built the point cloud in NAD83(2011) / North Carolina. We measured ten distinct trees with a hypsometer, found the same trees in the model, and compared the heights with a one-way ANOVA."
+   },
+   {
+    "h": "Quality",
+    "t": "Pix4D calibrated 599 of 606 images (98%). Ground control residuals were about 1 cm (0.011 m RMS in Z), and the mean reprojection error was 0.152 pixels. Image geotags were offset about 8 m vertically, but the adjustment fit the model to the control points, so heights within the model are not affected."
+   },
+   {
+    "h": "Findings",
+    "t": "Measured heights averaged 43.18 ft and modeled heights 43.73 ft. The mean absolute difference was 0.92 ft and the RMSE 1.23 ft, with no significant difference between groups (p = 0.933). Leaf loss in non-evergreen trees likely explains part of the discrepancy."
+   }
+  ],
+  "figures": [
+   {
+    "image": "images/tree-preview.jpg",
+    "title": "Orthomosaic and sparse digital surface model from the Pix4D quality report",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "pm25",
+  "title": "Population Exposure to PM2.5, Europe",
+  "category": "Project",
+  "date": "2026-05",
+  "featured": true,
+  "thumbnail": "images/pm25-who.png",
+  "fit": "contain",
+  "summary": "Mapped PM2.5 exposure across European regions to see who breathes the most polluted air, and tested whether population density explains it.",
+  "stat": "28.7M people above WHO guidelines",
+  "context": "GEOG 515",
+  "tools": [
+   "R/RStudio"
+  ],
+  "role": "",
+  "data": "",
+  "model": "",
+  "link": null,
+  "sections": [
+   {
+    "h": "The question",
+    "t": "Where do people live with the highest PM2.5 exposure in Europe, and does population density explain the pattern?"
+   },
+   {
+    "h": "Method",
+    "t": "I combined 1 km EEA PM2.5 data for 2024 with WorldPop population grids, extracted area-weighted values for NUTS3 regions, and computed population-weighted exposure by country using a 15 µg/m³ threshold. I measured clustering with Moran's I and LISA, then compared OLS regression with a spatial error model."
+   },
+   {
+    "h": "Findings",
+    "t": "PM2.5 was strongly clustered (Moran's I = 0.86), with hotspots in the Balkans, the Po Valley, and Central and Eastern Europe. Serbia had the highest population-weighted mean, and Italy had the most people in exceeding regions (over 10 million). Population density explained under 1% of variance (R² = 0.005), and the spatial error model's lambda of 0.95 suggested that missing factors such as industry, topography, and transboundary transport matter more."
+   },
+   {
+    "h": "Limits",
+    "t": "One year and one pollutant, with uniform concentration assumed within each region."
+   }
+  ],
+  "figures": [
+   {
+    "image": "images/pm25-who.png",
+    "title": "Share of population above the threshold, by country",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "sdm",
+  "title": "Species Distribution Model, Carolina Wren",
+  "category": "Project",
+  "date": "2025-05",
+  "featured": false,
+  "thumbnail": "images/sdm-habitat.png",
+  "fit": "contain",
+  "summary": "A predictive habitat model for the Carolina wren, tested against a decade of independent population data.",
+  "stat": "AUC = 0.71",
+  "context": "Course project",
+  "tools": [
+   "R/RStudio",
+   "GBIF",
+   "TerraClimate",
+   "eBird"
+  ],
+  "role": "",
+  "data": "",
+  "model": "",
+  "link": null,
+  "sections": [
+   {
+    "h": "The question",
+    "t": "Can climate variables predict where the Carolina wren lives, and do the predictions track how its population actually changed?"
+   },
+   {
+    "h": "Method",
+    "t": "I fit a binomial logistic regression using GBIF presence points, generated pseudo-absence points, and TerraClimate temperature and precipitation, then evaluated it with an ROC curve (AUC = 0.713)."
+   },
+   {
+    "h": "Findings",
+    "t": "Predicted habitat suitability correlated with temperature change (r = 0.50) but not with observed abundance trends from eBird (2012 to 2022), a reminder that climate alone does not fully explain how adaptable species respond."
+   }
+  ],
+  "figures": [
+   {
+    "image": "images/sdm-habitat.png",
+    "title": "Predicted habitat suitability with presence points",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "coast",
+  "title": "Coastline Change Analysis, Mekong Delta",
+  "category": "Project",
+  "date": "2025-05",
+  "featured": true,
+  "thumbnail": "images/mekong-erosion.jpg",
+  "fit": "cover",
+  "summary": "Mapped 36 years of Landsat imagery to measure how Vietnam's Mekong Delta coastline has changed.",
+  "stat": "–78 km² net land loss (1988–2024)",
+  "context": "GEOG 567",
+  "tools": [
+   "Google Earth Engine",
+   "Landsat 5/8",
+   "QGIS"
+  ],
+  "role": "",
+  "data": "",
+  "model": "",
+  "link": null,
+  "sections": [
+   {
+    "h": "The question",
+    "t": "How has the Mekong Delta coastline changed since 1988, and does a decline in suspended sediment point to a cause?"
+   },
+   {
+    "h": "Method",
+    "t": "I built cloud-masked annual composites for 1988, 2005, and 2024. Fixed thresholds and Otsu thresholding missed turbid coastal water, so I used unsupervised clustering on NDVI, MNDWI, and MIR, took the clusters with the highest mean MNDWI as water, removed small islands and ponds, and extracted coastline vectors. I also estimated suspended sediment with a red/green band ratio."
+   },
+   {
+    "h": "Findings",
+    "t": "The analysis found about 350 km² of erosion and 272 km² of accretion, a net loss of roughly 78 km², and sediment declined in every sampled zone over the period, consistent with dam-driven sediment loss. The erosion rate is the same order of magnitude as published estimates."
+   },
+   {
+    "h": "Limits",
+    "t": "A tidal-phase correction left too few images to use, so composites span all tidal phases. Results were checked against the composite and published estimates, not with a formal accuracy assessment."
+   }
+  ],
+  "figures": [
+   {
+    "image": "images/mekong-erosion.jpg",
+    "title": "Erosion (red) and accretion (green), 1988 to 2024",
+    "text": "Erosion (red) and accretion (green) between 1988 and 2024."
+   },
+   {
+    "image": "images/mekong-composite.jpg",
+    "title": "Landsat composite",
+    "text": "Cloud-masked annual composite (1988 shown)."
+   },
+   {
+    "image": "images/mekong-cluster.jpg",
+    "title": "Unsupervised clustering",
+    "text": "Unsupervised clustering on NDVI, MNDWI, and MIR."
+   },
+   {
+    "image": "images/mekong-watermask.png",
+    "title": "Binary water mask",
+    "text": "Water pixels from the highest-MNDWI clusters."
+   },
+   {
+    "image": "images/mekong-landwater.png",
+    "title": "Cleaned land-water boundary",
+    "text": "Small islands and ponds removed."
+   },
+   {
+    "image": "images/mekong-coastline.jpg",
+    "title": "Coastline vector",
+    "text": "Coastline vector extracted from the cleaned mask."
+   }
+  ],
+  "figuresLabel": "Workflow"
+ },
+ {
+  "slug": "nh",
+  "title": "New Haven, CT: Four Layers of the City",
+  "category": "Map",
+  "date": "2026-10",
+  "featured": false,
+  "thumbnail": "images/map-newhaven.jpg",
+  "fit": "contain",
+  "summary": "Elevation with a 100 ft contour, hydrology, road types, and population density in five classes.",
+  "stat": "",
+  "context": "",
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "role": "",
+  "data": "USGS, 2020 Census",
+  "model": "",
+  "link": null,
+  "sections": [],
+  "figures": [
+   {
+    "image": "images/map-newhaven.jpg",
+    "title": "",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "pd",
+  "title": "Population Density in Portland, OR: Four Classification Methods",
+  "category": "Map",
+  "date": "2026-10",
+  "featured": false,
+  "thumbnail": "images/map-portland-density.jpg",
+  "fit": "contain",
+  "summary": "Quantiles, Jenks, Equal Interval, and Geometric Interval applied to the same data, showing how the method changes the pattern.",
+  "stat": "",
+  "context": "",
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "role": "",
+  "data": "Metro RLIS",
+  "model": "",
+  "link": null,
+  "sections": [],
+  "figures": [
+   {
+    "image": "images/map-portland-density.jpg",
+    "title": "",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "ps",
+  "title": "Population in Downtown Portland, OR: Symbols vs. Dots",
+  "category": "Map",
+  "date": "2026-10",
+  "featured": false,
+  "thumbnail": "images/map-portland-symbols.jpg",
+  "fit": "contain",
+  "summary": "Direct, Flannery, and range scaling of proportional symbols alongside a dot density map (1 dot = 25 people).",
+  "stat": "",
+  "context": "",
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "role": "",
+  "data": "Metro RLIS",
+  "model": "",
+  "link": null,
+  "sections": [],
+  "figures": [
+   {
+    "image": "images/map-portland-symbols.jpg",
+    "title": "",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "pr",
+  "title": "Portland, OR Roads",
+  "category": "Map",
+  "date": "2026-10",
+  "featured": false,
+  "thumbnail": "images/map-portland-roads.jpg",
+  "fit": "contain",
+  "summary": "The Portland metro road network over shaded elevation, with parks, vegetation, water, and an inset locating the Tri-Metro boundary.",
+  "stat": "",
+  "context": "",
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "role": "",
+  "data": "Metro RLIS",
+  "model": "",
+  "link": null,
+  "sections": [],
+  "figures": [
+   {
+    "image": "images/map-portland-roads.jpg",
+    "title": "",
+    "text": ""
+   }
+  ],
+  "figuresLabel": "Figures"
+ },
+ {
+  "slug": "dash",
+  "title": "Portland Census Dashboard",
+  "category": "Map",
+  "date": "2026-10",
+  "featured": false,
+  "thumbnail": "",
+  "fit": "contain",
+  "summary": "An interactive ArcGIS dashboard exploring census data for Portland, OR.",
+  "stat": "",
+  "context": "",
+  "tools": [
+   "ArcGIS Online, ArcGIS Dashboards"
+  ],
+  "role": "",
+  "data": "",
+  "model": "",
+  "link": [
+   "https://unc.maps.arcgis.com/apps/dashboards/2f84191bfe0044e18e9e1220446082cd",
+   "Open dashboard"
+  ],
+  "sections": [],
+  "figures": [],
+  "figuresLabel": "Figures"
+ }
+]
