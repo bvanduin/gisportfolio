@@ -7,32 +7,24 @@
   "featured": true,
   "thumbnail": "images/map-slr.jpg",
   "fit": "contain",
-  "summary": "Modeled 1, 2, and 3 ft of sea level rise across Dare and Currituck counties and used network analysis to find which schools, police stations, and medical facilities would be cut off.",
-  "stat": "Avg. exits reachable: 10.86 → 1.07 (1 ft → 2 ft)",
-  "context": "GEOG 491, with Joe Zakszewski",
+  "summary": "",
+  "stat": "",
+  "context": "",
   "tools": [
    "ArcGIS Pro"
   ],
-  "role": "I did the analysis in ArcGIS Pro and made the summary map. Joe Zakszewski made the study area map and chart and led the literature review, and we wrote the report together.",
-  "data": "NC DEM (NC Spatial Data Download), NOAA MHHW, USGS NHD, NCDOT roads and structures, NC OneMap",
+  "role": "",
+  "data": "",
   "model": "",
   "link": null,
   "sections": [
    {
-    "h": "The question",
-    "t": "Which pieces of critical infrastructure (schools, law enforcement, and medical facilities) stay accessible under 1, 2, and 3 feet of sea level rise on the Outer Banks? The goal was to locate high-risk areas that could benefit from added support or infrastructure."
-   },
-   {
-    "h": "Method",
-    "t": "I subtracted NOAA mean higher high water from a 3 ft DEM of Currituck and Dare counties, kept only cells connected to open water (Region Group and Zonal Statistics), and made inundation polygons for each scenario. I intersected them with facilities and roads, assumed bridges stay passable, and ran Origin-Destination cost matrices with flooded roads as barriers, using roads leaving the counties as \"exits.\""
+    "h": "Methods",
+    "t": "Subtracted NOAA mean higher high water from a 3 ft DEM of Currituck and Dare counties, aggregated it to 12 ft cells, and burned in NHD water. Cells at or below 1, 2, and 3 ft that connect to open water became inundation polygons. These were intersected with facilities and roads (bridges assumed passable), and Origin-Destination cost matrices with flooded roads as barriers measured how many county exits each facility could still reach."
    },
    {
     "h": "Findings",
-    "t": "The average number of exits a facility could reach fell from 10.86 to 1.07 between 1 and 2 ft, stranding most facilities on the barrier islands, mostly in Dare County. Inundated roads grew from 2.15 miles (0.15%) to 70.06 miles (4.98%) to 259.6 miles (18.45%). In Dare, all law enforcement, medical, and school facilities were stranded at 2 ft and 3 ft."
-   },
-   {
-    "h": "Limits",
-    "t": "A bathtub model ignores waves, surge, and rainfall. The DEM has about 0.5 ft of vertical error, similar to the 1 ft steps. Bridges were assumed open, and \"exits\" are county boundaries that may not remain safe outside the study area. My comparison to NOAA's Sea Level Rise Viewer was close."
+    "t": "The average number of exits a facility could reach fell from 10.86 to 1.07 between 1 and 2 ft, cutting off most barrier-island facilities, mostly in Dare County. Inundated roads grew from 2.15 miles (0.15%) to 70.06 miles (4.98%) to 259.6 miles (18.45%). A bathtub model ignores waves and surge, and the DEM's vertical error (about 0.5 ft) is comparable to the 1 ft steps."
    }
   ],
   "figures": [
@@ -52,35 +44,27 @@
   "featured": true,
   "thumbnail": "images/tree-preview.jpg",
   "fit": "cover",
-  "summary": "A team project testing whether drone imagery and a Pix4D point cloud can reliably measure tree heights against field measurements.",
-  "stat": "Mean absolute error 0.92 ft | RMSE 1.23 ft",
-  "context": "Team of four",
+  "summary": "",
+  "stat": "",
+  "context": "",
   "tools": [
    "DJI Mavic 3E",
    "Pix4Dmapper",
    "Emlid Reach",
    "Excel"
   ],
-  "role": "Group final report with Maria Anayiotou, Olivia Dail, and Addie Melton.",
+  "role": "",
   "data": "",
   "model": "models/treeheight.glb",
   "link": null,
   "sections": [
    {
-    "h": "The question",
-    "t": "Measuring trees one by one is slow. Can a 3D point cloud built from drone photos estimate tree heights as well as a hypsometer? We studied a tree line at Horace Williams Airport in Chapel Hill."
-   },
-   {
-    "h": "Method",
-    "t": "We flew a nadir grid and a double-grid oblique mission at about 200 ft with 80% overlap (ground sampling distance 1.6 to 2.3 cm), and surveyed six ground control points with an Emlid Reach. Pix4Dmapper built the point cloud in NAD83(2011) / North Carolina. We measured ten distinct trees with a hypsometer, found the same trees in the model, and compared the heights with a one-way ANOVA."
-   },
-   {
-    "h": "Quality",
-    "t": "Pix4D calibrated 599 of 606 images (98%). Ground control residuals were about 1 cm (0.011 m RMS in Z), and the mean reprojection error was 0.152 pixels. Image geotags were offset about 8 m vertically, but the adjustment fit the model to the control points, so heights within the model are not affected."
+    "h": "Methods",
+    "t": "Flew nadir and oblique drone grids at about 200 ft with 80% overlap and surveyed six ground control points with an Emlid Reach. Pix4Dmapper built a georeferenced point cloud (98% of images calibrated, about 1 cm control point error). Ten trees measured with a hypsometer were found in the model, and the two sets of heights were compared with a one-way ANOVA."
    },
    {
     "h": "Findings",
-    "t": "Measured heights averaged 43.18 ft and modeled heights 43.73 ft. The mean absolute difference was 0.92 ft and the RMSE 1.23 ft, with no significant difference between groups (p = 0.933). Leaf loss in non-evergreen trees likely explains part of the discrepancy."
+    "t": "Measured heights averaged 43.18 ft and modeled heights 43.73 ft, with a mean absolute difference of 0.92 ft, an RMSE of 1.23 ft, and no significant difference between them (p = 0.933). Leaf loss in non-evergreen trees likely explains part of the gap."
    }
   ],
   "figures": [
@@ -97,12 +81,12 @@
   "title": "Population Exposure to PM2.5, Europe",
   "category": "Project",
   "date": "2026-05",
-  "featured": true,
+  "featured": false,
   "thumbnail": "images/pm25-who.png",
   "fit": "contain",
-  "summary": "Mapped PM2.5 exposure across European regions to see who breathes the most polluted air, and tested whether population density explains it.",
-  "stat": "28.7M people above WHO guidelines",
-  "context": "GEOG 515",
+  "summary": "",
+  "stat": "",
+  "context": "",
   "tools": [
    "R/RStudio"
   ],
@@ -112,20 +96,12 @@
   "link": null,
   "sections": [
    {
-    "h": "The question",
-    "t": "Where do people live with the highest PM2.5 exposure in Europe, and does population density explain the pattern?"
-   },
-   {
-    "h": "Method",
-    "t": "I combined 1 km EEA PM2.5 data for 2024 with WorldPop population grids, extracted area-weighted values for NUTS3 regions, and computed population-weighted exposure by country using a 15 µg/m³ threshold. I measured clustering with Moran's I and LISA, then compared OLS regression with a spatial error model."
+    "h": "Methods",
+    "t": "Combined 1 km EEA PM2.5 data for 2024 with WorldPop population grids, extracted area-weighted values for NUTS3 regions, and computed population-weighted exposure by country using a 15 \u00b5g/m\u00b3 threshold. Clustering was measured with Moran's I and LISA, and OLS was compared with a spatial error model."
    },
    {
     "h": "Findings",
-    "t": "PM2.5 was strongly clustered (Moran's I = 0.86), with hotspots in the Balkans, the Po Valley, and Central and Eastern Europe. Serbia had the highest population-weighted mean, and Italy had the most people in exceeding regions (over 10 million). Population density explained under 1% of variance (R² = 0.005), and the spatial error model's lambda of 0.95 suggested that missing factors such as industry, topography, and transboundary transport matter more."
-   },
-   {
-    "h": "Limits",
-    "t": "One year and one pollutant, with uniform concentration assumed within each region."
+    "t": "Exposure was strongly clustered (Moran's I = 0.86), with hotspots in the Balkans, the Po Valley, and Central and Eastern Europe. Population density explained under 1% of variance (R\u00b2 = 0.005), pointing to factors such as industry, topography, and transboundary transport."
    }
   ],
   "figures": [
@@ -145,9 +121,9 @@
   "featured": false,
   "thumbnail": "images/sdm-habitat.png",
   "fit": "contain",
-  "summary": "A predictive habitat model for the Carolina wren, tested against a decade of independent population data.",
-  "stat": "AUC = 0.71",
-  "context": "Course project",
+  "summary": "",
+  "stat": "",
+  "context": "",
   "tools": [
    "R/RStudio",
    "GBIF",
@@ -160,16 +136,12 @@
   "link": null,
   "sections": [
    {
-    "h": "The question",
-    "t": "Can climate variables predict where the Carolina wren lives, and do the predictions track how its population actually changed?"
-   },
-   {
-    "h": "Method",
-    "t": "I fit a binomial logistic regression using GBIF presence points, generated pseudo-absence points, and TerraClimate temperature and precipitation, then evaluated it with an ROC curve (AUC = 0.713)."
+    "h": "Methods",
+    "t": "Fit a binomial logistic regression on GBIF presence points and generated pseudo-absences using TerraClimate temperature and precipitation, and evaluated it with an ROC curve (AUC = 0.713). Predictions were then compared with eBird abundance trends from 2012 to 2022."
    },
    {
     "h": "Findings",
-    "t": "Predicted habitat suitability correlated with temperature change (r = 0.50) but not with observed abundance trends from eBird (2012 to 2022), a reminder that climate alone does not fully explain how adaptable species respond."
+    "t": "Suitability correlated with temperature change (r = 0.50) but not with observed abundance trends, a reminder that climate alone does not fully explain how adaptable species respond."
    }
   ],
   "figures": [
@@ -189,9 +161,9 @@
   "featured": true,
   "thumbnail": "images/mekong-erosion.jpg",
   "fit": "cover",
-  "summary": "Mapped 36 years of Landsat imagery to measure how Vietnam's Mekong Delta coastline has changed.",
-  "stat": "–78 km² net land loss (1988–2024)",
-  "context": "GEOG 567",
+  "summary": "",
+  "stat": "",
+  "context": "",
   "tools": [
    "Google Earth Engine",
    "Landsat 5/8",
@@ -203,20 +175,12 @@
   "link": null,
   "sections": [
    {
-    "h": "The question",
-    "t": "How has the Mekong Delta coastline changed since 1988, and does a decline in suspended sediment point to a cause?"
-   },
-   {
-    "h": "Method",
-    "t": "I built cloud-masked annual composites for 1988, 2005, and 2024. Fixed thresholds and Otsu thresholding missed turbid coastal water, so I used unsupervised clustering on NDVI, MNDWI, and MIR, took the clusters with the highest mean MNDWI as water, removed small islands and ponds, and extracted coastline vectors. I also estimated suspended sediment with a red/green band ratio."
+    "h": "Methods",
+    "t": "Built cloud-masked annual composites for 1988, 2005, and 2024. Fixed thresholds and Otsu thresholding missed turbid coastal water, so I used unsupervised clustering on NDVI, MNDWI, and MIR, treated the highest-MNDWI clusters as water, removed small islands and ponds, and extracted coastline vectors. Suspended sediment was estimated with a red/green band ratio."
    },
    {
     "h": "Findings",
-    "t": "The analysis found about 350 km² of erosion and 272 km² of accretion, a net loss of roughly 78 km², and sediment declined in every sampled zone over the period, consistent with dam-driven sediment loss. The erosion rate is the same order of magnitude as published estimates."
-   },
-   {
-    "h": "Limits",
-    "t": "A tidal-phase correction left too few images to use, so composites span all tidal phases. Results were checked against the composite and published estimates, not with a formal accuracy assessment."
+    "t": "About 350 km\u00b2 of erosion and 272 km\u00b2 of accretion produced a net loss of roughly 78 km\u00b2, and sediment declined in every sampled zone, consistent with dam-driven sediment loss. A tidal correction left too few images to use, so the composites span all tidal phases."
    }
   ],
   "figures": [
@@ -257,21 +221,30 @@
   "slug": "nh",
   "title": "New Haven, CT: Four Layers of the City",
   "category": "Map",
-  "date": "2026-10",
+  "date": "2026-11-03",
   "featured": false,
   "thumbnail": "images/map-newhaven.jpg",
   "fit": "contain",
-  "summary": "Elevation with a 100 ft contour, hydrology, road types, and population density in five classes.",
+  "summary": "",
   "stat": "",
   "context": "",
   "tools": [
    "ArcGIS Pro"
   ],
   "role": "",
-  "data": "USGS, 2020 Census",
+  "data": "",
   "model": "",
   "link": null,
-  "sections": [],
+  "sections": [
+   {
+    "h": "Methods",
+    "t": "Built a four-panel small multiple with one shared extent. The topographic base comes from a clipped, projected USGS DEM with its own color ramp and a 100 ft contour, with no Esri basemap beneath it. Hydrology and roads were symbolized by type and labeled, and 2020 Census population density was classed into five bins."
+   },
+   {
+    "h": "What it shows",
+    "t": "How elevation, water, the road network, and population density relate across the city."
+   }
+  ],
   "figures": [
    {
     "image": "images/map-newhaven.jpg",
@@ -285,21 +258,30 @@
   "slug": "pd",
   "title": "Population Density in Portland, OR: Four Classification Methods",
   "category": "Map",
-  "date": "2026-10",
+  "date": "2026-09-04",
   "featured": false,
   "thumbnail": "images/map-portland-density.jpg",
   "fit": "contain",
-  "summary": "Quantiles, Jenks, Equal Interval, and Geometric Interval applied to the same data, showing how the method changes the pattern.",
+  "summary": "",
   "stat": "",
   "context": "",
   "tools": [
    "ArcGIS Pro"
   ],
   "role": "",
-  "data": "Metro RLIS",
+  "data": "",
   "model": "",
   "link": null,
-  "sections": [],
+  "sections": [
+   {
+    "h": "Methods",
+    "t": "Normalized 2010 census tract population by tract area (calculated in square kilometers) and clipped the tracts to the Tri-Metro boundary. A goodness of variance fit curve guided the choice of five classes. The same classes and monochrome ramp were applied with Quantiles, Jenks, Equal Interval, and Geometric Interval in four identical panels."
+   },
+   {
+    "h": "What it shows",
+    "t": "The same data tells four different stories: equal interval leaves most tracts in the lowest classes, while quantiles and Jenks reveal more structure in the urban core."
+   }
+  ],
   "figures": [
    {
     "image": "images/map-portland-density.jpg",
@@ -313,21 +295,30 @@
   "slug": "ps",
   "title": "Population in Downtown Portland, OR: Symbols vs. Dots",
   "category": "Map",
-  "date": "2026-10",
+  "date": "2026-08-28",
   "featured": false,
   "thumbnail": "images/map-portland-symbols.jpg",
   "fit": "contain",
-  "summary": "Direct, Flannery, and range scaling of proportional symbols alongside a dot density map (1 dot = 25 people).",
+  "summary": "",
   "stat": "",
   "context": "",
   "tools": [
    "ArcGIS Pro"
   ],
   "role": "",
-  "data": "Metro RLIS",
+  "data": "",
   "model": "",
   "link": null,
-  "sections": [],
+  "sections": [
+   {
+    "h": "Methods",
+    "t": "Mapped 2010 tract population for a downtown subregion at 1:200,000. Proportional circles were made with direct scaling and with Flannery appearance compensation, a range-graded version used quantile classes, and a dot density map used 1 dot = 25 people. Symbol sizes were tuned so roughly 10-15% of circles overlap, with identical colors and base layers in every panel."
+   },
+   {
+    "h": "What it shows",
+    "t": "How each method changes the reading of the same data: direct and Flannery scaling differ in how strongly large values dominate, range grading simplifies to a few sizes, and dot density shows where people cluster."
+   }
+  ],
   "figures": [
    {
     "image": "images/map-portland-symbols.jpg",
@@ -341,21 +332,30 @@
   "slug": "pr",
   "title": "Portland, OR Roads",
   "category": "Map",
-  "date": "2026-10",
+  "date": "2026-10-09",
   "featured": false,
   "thumbnail": "images/map-portland-roads.jpg",
   "fit": "contain",
-  "summary": "The Portland metro road network over shaded elevation, with parks, vegetation, water, and an inset locating the Tri-Metro boundary.",
+  "summary": "",
   "stat": "",
   "context": "",
   "tools": [
    "ArcGIS Pro"
   ],
   "role": "",
-  "data": "Metro RLIS",
+  "data": "",
   "model": "",
   "link": null,
-  "sections": [],
+  "sections": [
+   {
+    "h": "Methods",
+    "t": "Classed five road types into a clear hierarchy and dissolved short road segments by street name and type so symbols join cleanly. Interstates, highways, state routes, and primary roads were labeled with SQL label classes and shield symbols, then converted to annotation for manual placement. A definition query kept only Portland International Airport. The main map uses a 1:250,000 reference scale, with a 1:2,000,000 locator inset showing the Tri-Metro boundary and counties."
+   },
+   {
+    "h": "What it shows",
+    "t": "A visual hierarchy in which roads, water, and the airport stand out against softer parks, vegetation, and hillshaded terrain."
+   }
+  ],
   "figures": [
    {
     "image": "images/map-portland-roads.jpg",
@@ -369,15 +369,17 @@
   "slug": "dash",
   "title": "Portland Census Dashboard",
   "category": "Map",
-  "date": "2026-10",
+  "date": "2026-11-06",
   "featured": false,
   "thumbnail": "",
   "fit": "contain",
-  "summary": "An interactive ArcGIS dashboard exploring census data for Portland, OR.",
+  "summary": "",
   "stat": "",
   "context": "",
   "tools": [
-   "ArcGIS Online, ArcGIS Dashboards"
+   "ArcGIS Pro",
+   "ArcGIS Online",
+   "ArcGIS Dashboards"
   ],
   "role": "",
   "data": "",
@@ -386,7 +388,16 @@
    "https://unc.maps.arcgis.com/apps/dashboards/2f84191bfe0044e18e9e1220446082cd",
    "Open dashboard"
   ],
-  "sections": [],
+  "sections": [
+   {
+    "h": "Methods",
+    "t": "Published Portland census tract layers from ArcGIS Pro to ArcGIS Online as public feature layers, built a web map, and assembled a dashboard with a map and legend, a selector, and a chart."
+   },
+   {
+    "h": "What it shows",
+    "t": "An interactive way for the general public to explore Portland census data."
+   }
+  ],
   "figures": [],
   "figuresLabel": "Figures"
  }
